@@ -803,6 +803,10 @@
       "titleLabel": "面试标题",
       "titlePlaceholder": "如：高级前端工程师面试",
       "startInterview": "开始面试",
+      "questionTemplateLabel": "面试题模板（可选）",
+      "questionTemplatePlaceholder": "粘贴参考面试题及评估要点...\n\n示例：\n1. 你先介绍一下你做过的前端项目，重点讲一个最复杂的\n参考答案：\n优秀候选人会讲清楚：\n* 项目背景和业务目标\n* 自己负责的模块\n* 技术难点和解决思路\n\n2. React 的核心思想是什么\n参考答案：\n组件化、单向数据流、声明式 UI、状态驱动视图",
+      "questionTemplateHint": "提供面试题模板后，AI 面试官会参考这些问题的方向和深度进行提问，参考答案仅用于内部评估",
+      "questionTemplateCharCount": "{count}/10000",
       "custom": {
         "title": "自定义面试官",
         "name": "面试官名称",

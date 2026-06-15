@@ -117,6 +117,7 @@ export const interviewSessions = pgTable('interview_sessions', {
   resumeId: text('resume_id'),
   jobDescription: text('job_description').notNull(),
   jobTitle: text('job_title').notNull().default(''),
+  questionTemplate: text('question_template'),
   selectedInterviewers: text('selected_interviewers').notNull().default('[]'),
   currentRound: integer('current_round').notNull().default(0),
   status: text('status').notNull().default('preparing'),

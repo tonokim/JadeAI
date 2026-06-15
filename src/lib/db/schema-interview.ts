@@ -8,6 +8,7 @@ export const interviewSessions = sqliteTable('interview_sessions', {
   resumeId: text('resume_id').references(() => resumes.id),
   jobDescription: text('job_description').notNull(),
   jobTitle: text('job_title').notNull().default(''),
+  questionTemplate: text('question_template'),
   selectedInterviewers: text('selected_interviewers', { mode: 'json' }).notNull().default('[]'),
   currentRound: integer('current_round').notNull().default(0),
   status: text('status', { enum: ['preparing', 'in_progress', 'paused', 'completed'] }).notNull().default('preparing'),

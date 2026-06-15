@@ -4,11 +4,20 @@ export function buildInterviewSystemPrompt(params: {
   interviewer: InterviewerConfig;
   jobDescription: string;
   resumeContent?: string;
+  questionTemplate?: string;
   maxQuestions: number;
   locale: string;
 }) {
-  const { interviewer, jobDescription, resumeContent, maxQuestions, locale } = params;
+  const { interviewer, jobDescription, resumeContent, questionTemplate, maxQuestions, locale } = params;
   const lang = locale === 'zh' ? '中文' : 'English';
+
+  const questionTemplateBlockZh = questionTemplate
+    ? `\n## 面试题参考模板\n以下是面试出题方推荐的参考面试题及评估要点。你可以参考这些问题的方向和深度来组织提问，但不必照搬原题——应根据候选人的实际回答灵活调整、追问、拓展。参考答案仅供你内部评估使用，不要直接透露给候选人。\n\n${questionTemplate}\n`
+    : '';
+
+  const questionTemplateBlockEn = questionTemplate
+    ? `\n## Interview Question Reference Template\nBelow are recommended reference questions and evaluation criteria provided by the hiring team. Use them as directional guidance for your questioning — adapt the topics and depth based on the candidate's actual responses rather than reading them verbatim. Reference answers are for your internal evaluation only; do not reveal them to the candidate.\n\n${questionTemplate}\n`
+    : '';
 
   if (locale === 'zh') {
     return `# 角色设定
@@ -36,7 +45,7 @@ ${jobDescription}
 
 ## 候选人简历
 ${resumeContent ? resumeContent : '候选人未提供简历，请根据岗位要求从零开始考察。'}
-
+${questionTemplateBlockZh}
 ---
 
 # 面试执行规范
@@ -98,7 +107,7 @@ ${jobDescription}
 
 ## Candidate Resume
 ${resumeContent ? resumeContent : 'No resume provided. Assess the candidate based on the job requirements alone.'}
-
+${questionTemplateBlockEn}
 ---
 
 # Interview Conduct Guidelines

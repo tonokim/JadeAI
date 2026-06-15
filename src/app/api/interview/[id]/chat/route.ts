@@ -65,6 +65,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       interviewer: interviewerConfig,
       jobDescription: session.jobDescription,
       resumeContent,
+      questionTemplate: (session as any).questionTemplate || undefined,
       maxQuestions: round.maxQuestions,
       locale,
     });

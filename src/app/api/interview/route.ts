@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
   if (!user) return new Response('Unauthorized', { status: 401 });
 
   const body = await request.json();
-  const { jobDescription, jobTitle, resumeId, interviewers } = body;
+  const { jobDescription, jobTitle, resumeId, interviewers, questionTemplate } = body;
 
   if (!jobDescription || !jobTitle || !interviewers?.length) {
     return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
@@ -31,6 +31,7 @@ export async function POST(request: NextRequest) {
     resumeId: resumeId || undefined,
     jobDescription,
     jobTitle,
+    questionTemplate: questionTemplate || undefined,
     selectedInterviewers: interviewers,
   });
 

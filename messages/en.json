@@ -803,6 +803,10 @@
       "titleLabel": "Interview Title",
       "titlePlaceholder": "e.g., Senior Frontend Engineer Interview",
       "startInterview": "Start Interview",
+      "questionTemplateLabel": "Question Template (optional)",
+      "questionTemplatePlaceholder": "Paste reference interview questions and evaluation criteria...\n\nExample:\n1. Tell me about your most complex frontend project\nReference answer:\nStrong candidates will cover:\n* Project background and business goals\n* Modules they owned\n* Technical challenges and solutions\n\n2. What are React's core principles?\nReference answer:\nComponent-based, unidirectional data flow, declarative UI, state-driven rendering",
+      "questionTemplateHint": "When provided, the AI interviewer will use these questions as guidance. Reference answers are used for internal evaluation only.",
+      "questionTemplateCharCount": "{count}/10000",
       "custom": {
         "title": "Custom Interviewer",
         "name": "Name",

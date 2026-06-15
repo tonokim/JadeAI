@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { JDInput } from './jd-input';
 import { ResumeSelector } from './resume-selector';
+import { QuestionTemplateInput } from './question-template-input';
 import { InterviewerPicker } from './interviewer-picker';
 import { useRouter } from '@/i18n/routing';
 import { getAIHeaders } from '@/stores/settings-store';
@@ -17,6 +18,7 @@ export function InterviewSetup() {
   const [title, setTitle] = useState('');
   const [jd, setJd] = useState('');
   const [resumeId, setResumeId] = useState<string | undefined>();
+  const [questionTemplate, setQuestionTemplate] = useState('');
   const [selectedInterviewers, setSelectedInterviewers] = useState<InterviewerConfig[]>([]);
   const [isCreating, setIsCreating] = useState(false);
 
@@ -39,6 +41,7 @@ export function InterviewSetup() {
           jobDescription: jd,
           jobTitle: title.trim() || jd.split('\n')[0].slice(0, 100) || 'Interview',
           resumeId,
+          questionTemplate: questionTemplate.trim() || undefined,
           interviewers: selectedInterviewers,
         }),
       });
@@ -74,6 +77,7 @@ export function InterviewSetup() {
         </div>
         <JDInput value={jd} onChange={setJd} />
         <ResumeSelector value={resumeId} onChange={setResumeId} />
+        <QuestionTemplateInput value={questionTemplate} onChange={setQuestionTemplate} />
         <InterviewerPicker selected={selectedInterviewers} onChange={setSelectedInterviewers} />
       </div>
       <div className="mt-8 px-1">

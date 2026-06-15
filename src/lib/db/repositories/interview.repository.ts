@@ -21,6 +21,7 @@ export const interviewRepository = {
     resumeId?: string | null;
     jobDescription: string;
     jobTitle: string;
+    questionTemplate?: string | null;
     selectedInterviewers: InterviewerConfig[];
   }) {
     const id = crypto.randomUUID();
@@ -30,6 +31,7 @@ export const interviewRepository = {
       resumeId: data.resumeId ?? null,
       jobDescription: data.jobDescription,
       jobTitle: data.jobTitle,
+      questionTemplate: data.questionTemplate ?? null,
       selectedInterviewers: data.selectedInterviewers as any,
     } as any);
     return this.findSession(id);
